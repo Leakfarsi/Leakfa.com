@@ -63,10 +63,10 @@
             <div class="form-group">
                 <?php if ($row['hash'] === null) { ?>
                 <label for="notify_form_phone">شماره تلفن</label>
-                <input type="text" class="form-control" id="notify_form_phone" maxlength="11" placeholder="E.g. 09123456789" autocomplete="off" required />
+                <input type="text" class="form-control" id="notify_form_phone" maxlength="20" placeholder="E.g. 09123456789" autocomplete="off" required />
                 <?php } else { ?>
                 <label for="notify_form_phone">شماره تلفن</label>
-                <input type="text" class="form-control" id="notify_form_phone" maxlength="11" placeholder="E.g. 09123456789" autocomplete="off" aria-describedby="notify_form_phone_help" />
+                <input type="text" class="form-control" id="notify_form_phone" maxlength="20" placeholder="E.g. 09123456789" autocomplete="off" aria-describedby="notify_form_phone_help" />
                 <small id="notify_form_phone_help" class="form-text text-muted">شماره تلفن فعلی شما از قبل ثبت شده است. اگر قصد تغییر آن را ندارید، نیازی به وارد کردن دوباره نیست.</small>
                 <?php } ?>
             </div>
@@ -86,7 +86,7 @@
     <?php } ?>
 
     <script>const TURNSTILE_SITE_KEY='<?= TURNSTILE_SITE_KEY?>'</script>
-    <script src="/js/main.js"></script>
+    <script src="/js/main.js?v=4.6.0"></script>
 
     <script>
         $('#notify_link_form').on("submit", function(e) {
@@ -98,6 +98,10 @@
             e.preventDefault();
             let data = { "name": e.target.notify_form_name.value.trim() };
             let phone = normalizePhone(e.target.notify_form_phone.value);
+            if (phone !== '' && !isValidPhone(phone)) {
+                showToast(INVALID_PHONE_TEXT, 'error');
+                return;
+            }
             if (phone !== '') {
                 data.hash = await sha1(phone);
             }
