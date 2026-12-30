@@ -309,7 +309,7 @@ function is_http_url($url) {
 }
 
 function is_sha1($str) {
-    return (bool) preg_match('/^[0-9a-f]{40}$/i', $str);
+    return is_string($str) && preg_match('/^[0-9a-f]{40}\z/i', $str) === 1;
 }
 
 function search_log($hash, $res){
