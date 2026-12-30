@@ -1,7 +1,7 @@
 /*
 Author:         Leakfa Team
 Author URI:     https://leakfa.com
-Version:        3.4.1
+Version:        3.6.0
 */
 
 @font-face {
@@ -43,6 +43,15 @@ body {
 .padded.container {
     max-width: 600px;
     margin: 10px auto;
+}
+
+.padded.container.notify-section {
+    margin-bottom: calc(2rem + 10px);
+}
+
+.padded.container.notify-section > :last-child,
+.padded.container.notify-section form > :last-child {
+    margin-bottom: 0;
 }
 
 /* Navigation */
@@ -1732,6 +1741,11 @@ p + h3.breach-title {
 
 .swal2-styled.swal2-confirm:focus {
     box-shadow: 0 0 0 3px rgba(63, 97, 123, 0.4) !important;
+}
+
+body.swal2-toast-shown .swal2-container {
+    width: auto !important;
+    max-width: min(100%, 420px) !important;
 }
 
 /* Hash Page */
