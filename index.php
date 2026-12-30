@@ -92,14 +92,13 @@
 
 <script>const TURNSTILE_SITE_KEY='<?= TURNSTILE_SITE_KEY?>'</script>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" integrity="sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H" crossorigin="anonymous"></script>
-<script src="/js/main.js"></script>
+<script src="/js/main.js?v=4.6.0"></script>
 
 <script>
     $('#search_form').on("submit", function(e) {
         e.preventDefault();
         let el = e.target;
         one_step(el);
-        $('#phone').val('');
     });
 </script>
 
