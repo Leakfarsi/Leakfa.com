@@ -96,7 +96,7 @@
 </div>
 
 <script>const TURNSTILE_SITE_KEY='<?= TURNSTILE_SITE_KEY?>'</script>
-<script src="/js/main.js"></script>
+<script src="/js/main.js?v=4.6.0"></script>
 
 <script>
     $('#search_step_form').on("submit", function(e) {
